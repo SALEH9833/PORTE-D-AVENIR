@@ -1,0 +1,49 @@
+<!-- gestion_inscriptions/templates/gestion_inscriptions/student_dashboard.html -->
+{% extends "gestion_inscriptions/base.html" %}
+
+{% block title %}Tableau de Bord - {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="flex flex-col w-full max-w-4xl py-5">
+    
+    <div class="p-4">
+        <h1 class="text-3xl font-bold">Bienvenue, {{ user.first_name }} !</h1>
+        <p class="text-gray-600">Voici le suivi de votre dossier de candidature.</p>
+    </div>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <div class="mx-4 mb-4 p-4 rounded-lg bg-green-100 text-green-800" role="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if notification %}
+        <div class="p-4 mx-4 mb-4 rounded-lg border {% if notification.type == 'success' %}bg-green-50 border-green-300{% else %}bg-red-50 border-red-300{% endif %}">
+            <h3 class="font-bold text-lg {% if notification.type == 'success' %}text-green-800{% else %}text-red-800{% endif %}">
+                {{ notification.titre }}
+            </h3>
+            <p class="text-sm {% if notification.type == 'success' %}text-green-700{% else %}text-red-700{% endif %} mt-1">
+                {{ notification.message }}
+            </p>
+        </div>
+    {% endif %}
+
+    <div class="space-y-3 p-4">
+        {% if classe_inscrite %}
+            <a href="{% url 'soumettre_documents' %}" class="flex items-center gap-4 bg-white hover:bg-green-50 p-4 rounded-lg border border-green-200 cursor-pointer shadow-sm transition-all">
+                <div class="text-green-600 flex items-center justify-center rounded-lg bg-green-100 shrink-0 size-12">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256"><path d="M224,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h64a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"></path></svg>
+                </div>
+                <div class="flex flex-col justify-center">
+                    <p class="text-gray-800 text-base font-medium">Candidature pour : <strong>{{ classe_inscrite.nom }} ({{ classe_inscrite.campus.nom }})</strong></p>
+                    <p class="text-green-600 text-sm font-semibold">Gérer mes documents</p>
+                </div>
+            </a>
+        {% else %}
+            <p class="text-center text-gray-500 p-8">Votre profil n'est pas encore complet. Veuillez contacter l'administration.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

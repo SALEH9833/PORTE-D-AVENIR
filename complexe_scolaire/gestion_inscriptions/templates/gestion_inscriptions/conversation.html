@@ -1,0 +1,35 @@
+<!-- gestion_inscriptions/templates/gestion_inscriptions/conversation.html -->
+
+{% extends "gestion_inscriptions/base.html" %}
+
+{% block title %}Conversation avec {{ interlocuteur.first_name }} - {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="w-full max-w-4xl">
+    <div class="flex items-center justify-between p-4">
+        <h1 class="text-3xl font-bold">Conversation avec {{ interlocuteur.first_name }} {{ interlocuteur.last_name }}</h1>
+        <!-- ✅ BOUTON RETOUR AJOUTÉ -->
+        <a href="{% url 'boite_reception' %}" class="flex items-center gap-2 text-sm font-bold text-gray-600 hover:text-black">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"></path></svg>
+            Retour à la messagerie
+        </a>
+    </div>
+    <div class="bg-white rounded-lg shadow-sm p-6 space-y-4">
+        <div class="h-96 overflow-y-auto space-y-4 pr-4">
+            {% for message in messages_conversation %}
+                <div class="flex {% if message.expediteur == user %}justify-end{% else %}justify-start{% endif %}">
+                    <div class="max-w-xs lg:max-w-md p-3 rounded-lg {% if message.expediteur == user %}bg-green-100 text-green-900{% else %}bg-gray-100 text-gray-900{% endif %}">
+                        <p>{{ message.contenu }}</p>
+                        <span class="text-xs text-gray-500 block text-right mt-1">{{ message.date_envoi|date:"H:i" }}</span>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <form method="POST" class="flex items-center gap-4 pt-4 border-t">
+            {% csrf_token %}
+            <textarea name="contenu" rows="1" placeholder="Écrire un message..." required class="flex-1 p-2 border rounded-lg"></textarea>
+            <button type="submit" class="bg-[#39e079] text-sm font-bold text-[#0e1a13] px-6 py-2 rounded-lg">Envoyer</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

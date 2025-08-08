@@ -1,0 +1,55 @@
+<!-- gestion_inscriptions/templates/gestion_inscriptions/prof_students_list.html -->
+{% extends "gestion_inscriptions/panel_base.html" %}
+
+{% block title %}Mes Élèves{% endblock %}
+
+{% block content %}
+    <!-- ✅ En-tête de page avec le titre et le bouton -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
+        <div>
+            <h1 class="text-3xl font-bold">Mes Élèves</h1>
+            <p class="mt-1 text-gray-600">Liste des élèves avec une inscription finalisée dans vos classes.</p>
+        </div>
+        
+        <!-- On n'affiche le bouton que s'il y a des élèves à exporter -->
+        {% if eleves %}
+            <a href="{% url 'export_eleves_excel' %}" 
+               class="shrink-0 bg-green-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-green-700 transition-colors inline-flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,122.34a8,8,0,0,1,0,11.32l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L120,188.69V40a8,8,0,0,1,16,0V188.69l66.34-66.35A8,8,0,0,1,213.66,122.34Z"></path></svg>
+                <span>Télécharger la Liste (Excel)</span>
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Prénom & Nom</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Classe</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    {% for eleve in eleves %}
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ eleve.prenom }} {{ eleve.nom }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ eleve.classe_postulee.nom }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-4">
+                                <a href="{% url 'conversation' eleve.utilisateur.id %}" class="text-green-600 hover:text-green-900">Contacter</a>
+                                <a href="{% url 'admin:gestion_inscriptions_eleve_change' eleve.id %}" target="_blank" class="text-indigo-600 hover:text-indigo-900">Voir Dossier</a>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="3" class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-500">
+                                Aucun élève avec une inscription finalisée dans vos classes pour le moment.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

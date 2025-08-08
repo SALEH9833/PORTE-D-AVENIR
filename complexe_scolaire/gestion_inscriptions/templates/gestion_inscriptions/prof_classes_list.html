@@ -1,0 +1,17 @@
+<!-- gestion_inscriptions/templates/gestion_inscriptions/prof_classes_list.html -->
+{% extends "gestion_inscriptions/panel_base.html" %}
+{% block title %}Mes Classes{% endblock %}
+{% block content %}
+    <h1 class="text-3xl font-bold mb-4">Gestion de vos Classes</h1>
+    <div class="space-y-6">
+        {% for classe in classes_enseignees %}
+        <div class="bg-white p-6 rounded-lg shadow-sm">
+            <h2 class="font-bold text-xl">{{ classe.nom }}</h2>
+            <p>Campus : {{ classe.campus.nom }}</p>
+            <p>Élèves inscrits : {{ classe.eleves.count }} / {{ classe.capacite }}</p>
+        </div>
+        {% empty %}
+        <p>Aucune classe ne vous est assignée.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

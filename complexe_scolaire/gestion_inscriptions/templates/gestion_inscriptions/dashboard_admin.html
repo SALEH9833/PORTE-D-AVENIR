@@ -1,0 +1,73 @@
+<!-- gestion_inscriptions/templates/gestion_inscriptions/dashboard_admin.html -->
+{% extends "gestion_inscriptions/panel_base.html" %}
+
+{% block title %}Administration - Traitement des Candidats{% endblock %}
+
+{% block content %}
+<div class="w-full max-w-7xl mx-auto">
+    <div class="p-4">
+        <h1 class="text-3xl font-bold">Traitement des Dossiers</h1>
+        <p class="text-gray-600">Liste des nouveaux candidats par campus.</p>
+    </div>
+
+    <!-- Boucle sur chaque campus qui a des candidats -->
+    <div class="space-y-8 p-4">
+        {% for item in campus_avec_candidats %}
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                <div class="bg-gray-100 p-4 border-b border-gray-200 flex justify-between items-center">
+                    <h2 class="text-2xl font-bold text-gray-800">{{ item.campus.nom }}</h2>
+                    <span class="text-sm font-semibold text-gray-600">{{ item.candidats.count }} candidat(s)</span>
+                </div>
+
+                {% if item.candidats %}
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Prénom & Nom</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Classe Postulée</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Statut du Dossier</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                {% for eleve in item.candidats %}
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ eleve.prenom }} {{ eleve.nom }}</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ eleve.classe_postulee.nom }}</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                                {% if eleve.statut_inscription == 'ACCEPTE' %} bg-green-100 text-green-800
+                                                {% elif eleve.statut_inscription == 'EN_VALIDATION' %} bg-yellow-100 text-yellow-800
+                                                {% elif eleve.statut_inscription == 'REFUSE' %} bg-red-100 text-red-800
+                                                {% elif eleve.statut_inscription == 'EXCLU' %} bg-black text-white
+                                                {% else %} bg-gray-100 text-gray-800 {% endif %}">
+                                                {{ eleve.get_statut_inscription_display }}
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-4">
+                                            <a href="{% url 'admin:gestion_inscriptions_eleve_change' eleve.id %}" target="_blank" class="text-indigo-600 hover:text-indigo-900">Gérer le Dossier</a>
+                                            
+                                            <!-- ✅ BOUTON EXCLURE AJOUTÉ -->
+                                            <!-- On s'assure qu'un admin ne peut pas s'exclure lui-même si jamais il apparaît dans la liste -->
+                                            {% if eleve.utilisateur != user and eleve.statut_inscription != 'EXCLU' %}
+                                                <a href="{% url 'exclure_eleve' eleve.id %}" 
+                                                   onclick="return confirm('Êtes-vous sûr de vouloir exclure cet élève ?\nCette action est irréversible et son compte sera désactivé.')" 
+                                                   class="text-red-600 hover:text-red-900">
+                                                    Exclure
+                                                </a>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% endif %}
+            </div>
+        {% empty %}
+             <p class="text-center text-gray-500 p-8">Aucun nouveau candidat à traiter pour le moment.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

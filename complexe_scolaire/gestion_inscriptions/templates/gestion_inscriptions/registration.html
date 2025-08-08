@@ -1,0 +1,76 @@
+<!-- gestion_inscriptions/templates/gestion_inscriptions/registration.html -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Inscription - Porte d'Avenir</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?display=swap&family=Inter%3Awght%40400%3B500%3B700%3B900" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <style>
+      input[type="radio"]:checked { background-color: #22c55e; border-color: #22c55e; }
+    </style>
+</head>
+<body class="bg-cover bg-center bg-fixed" style="background-image: url('{% static "gestion_inscriptions/images/background.jpg" %}')">
+    <div class="relative flex min-h-screen flex-col items-center justify-center px-4 py-8 bg-gray-50/50 backdrop-blur-sm">
+        <div class="w-full max-w-lg p-8 bg-white rounded-lg shadow-xl">
+            <h2 class="text-3xl font-bold text-center">Créer un Compte Candidat</h2>
+            <p class="text-gray-600 text-center mt-2 mb-6">Remplissez le formulaire pour commencer votre candidature.</p>
+            
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4" role="alert">
+                        <span>{{ message }}</span>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" class="space-y-4">
+                {% csrf_token %}
+                <input name="prenom" type="text" placeholder="Prénom" required class="w-full p-4 rounded-lg border-gray-300 focus:border-green-500 focus:ring-green-500">
+                <input name="nom" type="text" placeholder="Nom" required class="w-full p-4 rounded-lg border-gray-300 focus:border-green-500 focus:ring-green-500">
+                <input name="email" type="email" autocomplete="email" placeholder="Adresse e-mail" required class="w-full p-4 rounded-lg border-gray-300 focus:border-green-500 focus:ring-green-500">
+                <input name="password" type="password" autocomplete="new-password" placeholder="Mot de passe" required class="w-full p-4 rounded-lg border-gray-300 focus:border-green-500 focus:ring-green-500">
+                <input name="password2" type="password" autocomplete="new-password" placeholder="Confirmer le mot de passe" required class="w-full p-4 rounded-lg border-gray-300 focus:border-green-500 focus:ring-green-500">
+                
+                <div class="pt-2">
+                    <p class="text-sm font-medium text-gray-800 mb-2">Vous êtes :</p>
+                    <div class="flex flex-col gap-3">
+                        <label class="flex items-center gap-4 rounded-lg border p-4 cursor-pointer has-[:checked]:bg-green-50 has-[:checked]:border-green-500">
+                            <input type="radio" name="type_eleve" value="NOUVEAU" checked class="h-5 w-5 text-green-500 focus:ring-green-500">
+                            <span class="text-sm font-medium">Nouveau Candidat</span>
+                        </label>
+                        <label class="flex items-center gap-4 rounded-lg border p-4 cursor-pointer has-[:checked]:bg-green-50 has-[:checked]:border-green-500">
+                            <input type="radio" name="type_eleve" value="ANCIEN" class="h-5 w-5 text-green-500 focus:ring-green-500">
+                            <span class="text-sm font-medium">Ancien Élève (Réinscription)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <select id="campus-select" name="campus" required class="w-full p-4 rounded-lg border-gray-300 focus:border-green-500 focus:ring-green-500">
+                        <option value="" disabled selected>Campus souhaité...</option>
+                        {% for campus in campus_list %}
+                            <option value="{{ campus.id }}">{{ campus.nom }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <select id="classe-select" name="classe" required class="w-full p-4 rounded-lg border-gray-300 focus:border-green-500 focus:ring-green-500" disabled>
+                        <option value="" disabled selected>Classe souhaitée...</option>
+                    </select>
+                </div>
+              
+                <div>
+                    <button type="submit" class="w-full p-4 rounded-lg bg-green-500 text-white font-bold hover:bg-green-600">Créer mon compte</button>
+                </div>
+            </form>
+
+            <p class="text-center text-sm text-gray-600 pt-4">
+                Déjà un compte ? <a href="{% url 'connexion' %}" class="font-medium text-green-600 hover:text-green-500">Se connecter</a>
+            </p>
+        </div>
+    </div>
+    <!-- Ajoutez ici votre script JavaScript pour le filtrage des classes selon le campus sélectionné -->
+</body>
+</html>

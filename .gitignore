@@ -1,0 +1,13 @@
+# Environnement virtuel
+env/
+venv/
+
+# Base de données
+db.sqlite3
+
+# Fichiers cache Python
+__pycache__/
+*.pyc
+
+# Fichiers média (téléversés par les utilisateurs)
+media/

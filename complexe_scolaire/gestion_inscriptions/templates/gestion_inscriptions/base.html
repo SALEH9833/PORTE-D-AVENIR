@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Porte d'Avenir{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?display=swap&family=Inter%3Awght%40400%3B500%3B700%3B900">
+    {% block head_extra %}{% endblock %}
+</head>
+<body class="bg-cover bg-center bg-fixed" style="background-image: url('{% static 'gestion_inscriptions/images/background.jpg' %}');">
+    <div class="relative flex min-h-screen flex-col bg-white/70 backdrop-blur-sm">
+        <header class="flex items-center justify-between whitespace-nowrap border-b bg-white/80 px-4 md:px-10 py-3">
+            <div class="flex items-center gap-4 text-[#0e1a13]">
+                <h2 class="text-[#0e1a13] text-lg font-bold">Porte d'Avenir</h2>
+            </div>
+            <div class="flex items-center gap-8">
+                {% if user.is_authenticated %}
+                    {% if is_professeur %}
+                        <nav class="hidden md:flex items-center gap-9">
+                            <a class="text-[#0e1a13] text-sm font-bold" href="{% url 'dashboard_professeur' %}">Tableau de Bord</a>
+                            <a class="text-[#0e1a13] text-sm font-medium hover:font-bold" href="{% url 'boite_reception' %}">Messagerie</a>
+                        </nav>
+                    {% else %}
+                        <nav class="hidden md:flex items-center gap-9">
+                            <a class="text-[#0e1a13] text-sm font-medium hover:font-bold" href="{% url 'dashboard_eleve' %}">Mon Dossier</a>
+                            <a class="text-[#0e1a13] text-sm font-medium hover:font-bold" href="{% url 'boite_reception' %}">Messagerie</a>
+                        </nav>
+                    {% endif %}
+                    <a href="{% url 'deconnexion' %}" class="flex cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-[#e8f2ec] text-sm font-bold">
+                        Déconnexion
+                    </a>
+                {% else %}
+                    <nav class="hidden md:flex items-center gap-9">
+                         <a class="text-[#0e1a13] text-sm font-medium hover:font-bold" href="{% url 'connexion' %}">Accueil</a>
+                    </nav>
+                    <a href="{% url 'inscription' %}" class="flex cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-[#39e079] text-sm font-bold text-[#0e1a13]">
+                        S'inscrire
+                    </a>
+                {% endif %}
+            </div>
+        </header>
+        <main class="flex flex-1 justify-center py-5 px-4">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

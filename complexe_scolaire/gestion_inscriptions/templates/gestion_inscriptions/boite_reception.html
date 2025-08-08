@@ -1,0 +1,65 @@
+<!-- gestion_inscriptions/templates/gestion_inscriptions/boite_reception.html -->
+{% extends "gestion_inscriptions/base.html" %}
+
+{% block content %}
+<div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-8">
+    
+    <!-- Colonne de gauche : Conversations existantes -->
+    <div class="md:col-span-2">
+        <div class="flex items-center justify-between p-4">
+            <h1 class="text-3xl font-bold">Boîte de Réception</h1>
+            <!-- ... (votre bouton retour dynamique) ... -->
+        </div>
+        <div class="bg-white rounded-lg shadow-sm">
+            {% if conversations %}
+                <ul class="divide-y divide-gray-200">
+                    {% for message in conversations %}
+                        <!-- ... (votre code pour afficher les conversations existantes) ... -->
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-center text-gray-500 p-8">Vous n'avez aucune conversation en cours.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Colonne de droite : NOUVELLE CONVERSATION -->
+    <div class="md:col-span-1 space-y-6">
+        <div class="p-4">
+            <h2 class="text-2xl font-bold">Nouveau Message</h2>
+            <p class="text-sm text-gray-500">Cliquez sur un nom pour démarrer une conversation.</p>
+        </div>
+        
+        <!-- ✅ SECTION ADMINISTRATION -->
+        {% if contacts_admin %}
+            <div class="bg-white rounded-lg shadow-sm">
+                <h3 class="text-sm font-bold uppercase text-gray-500 p-3 bg-gray-50 border-b">Administration</h3>
+                <ul class="divide-y divide-gray-200">
+                    {% for contact in contacts_admin %}
+                        <li class="p-3 hover:bg-green-50"><a href="{% url 'conversation' contact.id %}" class="block">{{ contact.first_name }} {{ contact.last_name }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <!-- ✅ SECTION PROFESSEURS -->
+        {% if contacts_professeurs %}
+            <div class="bg-white rounded-lg shadow-sm">
+                <h3 class="text-sm font-bold uppercase text-gray-500 p-3 bg-gray-50 border-b">Professeurs</h3>
+                <ul class="divide-y divide-gray-200">
+                    {% for contact in contacts_professeurs %}
+                        <li class="p-3 hover:bg-green-50"><a href="{% url 'conversation' contact.id %}" class="block">{{ contact.first_name }} {{ contact.last_name }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <!-- Message si aucun contact n'est disponible -->
+        {% if not contacts_admin and not contacts_professeurs and not contacts_eleves %}
+            <div class="bg-white rounded-lg shadow-sm">
+                <p class="text-center text-gray-500 p-8">Aucun nouveau contact disponible pour le moment.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
